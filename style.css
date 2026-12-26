@@ -1,0 +1,290 @@
+/* ページ全体の基本設定 */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: #faf7f2;
+    color: #40352e;
+    font-family: sans-serif;
+    line-height: 1.8;
+}
+
+/* ヘッダー */
+header {
+    background-color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 6%;
+    position: relative;
+}
+
+.logo {
+    font-family: serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: #654c3b;
+    text-decoration: none;
+}
+
+/* ナビゲーション */
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: #40352e;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #a67c52;
+}
+
+.nav-toggle {
+    display: none;
+}
+
+/* トップページ */
+.hero {
+    min-height: 480px;
+    background-color: #e8ded0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.hero h1 {
+    font-family: serif;
+    font-size: clamp(32px, 5vw, 52px);
+    letter-spacing: 2px;
+    margin: 0;
+    line-height: 1.4;
+text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.hero-button {
+    background-color: #556b5b;
+    color: white;
+    padding: 14px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.hero-button:hover {
+    background-color: #405447;
+}
+
+/* 各セクションの共通設定 */
+section {
+    padding: 80px 8%;
+    text-align: center;
+}
+
+h2 {
+    font-family: serif;
+    font-size: 32px;
+    letter-spacing: 4px;
+    color: #795548;
+    margin: 0 0 10px;
+}
+
+/* 店舗紹介 */
+#about {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* メニュー */
+#menu {
+    background-color: #f0e9df;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    max-width: 1000px;
+    margin: 40px auto 0;
+}
+
+.menu-card {
+    background-color: white;
+    padding: 24px 16px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.menu-card h3 {
+    color: #654c3b;
+    font-size: 24px;
+}
+
+.price {
+    color: #795548;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* 店舗情報 */
+#access {
+    background-color: #faf7f2;
+}
+
+/* フッター */
+footer {
+    background-color: #5d4037;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 700px) {
+
+    header {
+        padding: 15px 20px;
+    }
+
+    .nav-toggle {
+        display: block;
+        background-color: #556b5b;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: white;
+        flex-direction: column;
+        gap: 20px;
+        padding: 25px;
+    }
+
+    nav.is-open {
+        display: flex;
+    }
+
+    .hero {
+        min-height: 400px;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 50px 20px;
+    }
+}
+/* トップページの背景写真 */
+.hero {
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.45),
+            rgba(0, 0, 0, 0.45)
+        ),
+        url("images/cafe.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: white;
+}
+/* メニュー写真のサイズと配置 */
+.menu-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 6px;
+}
+/* メニューのレイアウト改善 */
+.menu-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+.menu-card {
+    flex: 0 1 calc((100% - 50px) / 3);
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-card .price {
+    margin-top: auto;
+}
+
+/* タブレット対応：2列 */
+@media (min-width: 701px) and (max-width: 1000px) {
+    .menu-card {
+        flex-basis: calc((100% - 25px) / 2);
+    }
+}
+
+/* スマートフォン対応：1列 */
+@media (max-width: 700px) {
+    .menu-card {
+        flex-basis: 100%;
+    }
+}
+/* スマートフォンのキャッチコピー改善 */
+@media (max-width: 700px) {
+
+    .hero h1 {
+        font-size: clamp(24px, 7vw, 32px);
+        line-height: 1.5;
+        letter-spacing: 1px;
+    }
+
+    .hero h1 span {
+        display: block;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+}
+/* ヘッダーを画面上部に固定する */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* ページ内リンクの移動位置を調整する */
+html {
+    scroll-padding-top: 100px;
+}
